@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fiddle-insight"
+version = "0.1.0"
+description = "Architecture analysis, 3D diagrams and ML experiments for the Electron Fiddle codebase"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "networkx>=3.0",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter", "plotly"]
+
+[project.scripts]
+fiddle-insight = "cli:main"
+
+[tool.setuptools]
+py-modules = ["analysis", "diagrams", "report", "cli"]
